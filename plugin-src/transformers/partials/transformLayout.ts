@@ -1,3 +1,4 @@
+import { degradedLayers } from '@plugin/libraries';
 import {
   translateGridCells,
   translateGridTracks,
@@ -45,13 +46,25 @@ export const transformAutoLayout = (node: BaseFrameMixin): LayoutAttributes => {
     };
   }
 
-  return {
-    ...commonAttributes,
-    layoutGridDir: translateLayoutGridDir(node.layoutMode),
-    layoutGridRows: translateGridTracks(node.gridRowSizes),
-    layoutGridColumns: translateGridTracks(node.gridColumnSizes),
-    layoutGridCells: translateGridCells(node)
-  };
+  try {
+    return {
+      ...commonAttributes,
+      layoutGridDir: translateLayoutGridDir(node.layoutMode),
+      layoutGridRows: translateGridTracks(node.gridRowSizes),
+      layoutGridColumns: translateGridTracks(node.gridColumnSizes),
+      layoutGridCells: translateGridCells(node)
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const sceneNode = node as unknown as SceneNode;
+
+    console.warn(
+      `Penpot Exporter: exported grid layer "${sceneNode.name}" without grid layout due to a Figma API error: ${message}`
+    );
+    degradedLayers.set(sceneNode.id, sceneNode.name);
+
+    return {};
+  }
 };
 
 export const transformLayoutAttributes = (

@@ -3,6 +3,7 @@ import { toObject } from '@common/map';
 import {
   componentProperties,
   components,
+  degradedLayers,
   externalLibraries,
   missingFonts
 } from '@plugin/libraries';
@@ -28,6 +29,10 @@ export const buildPenpotDocument = async (
     componentProperties: toObject(componentProperties),
     externalLibraries: toObject(externalLibraries),
     missingFonts: Array.from(missingFonts),
+    degradedLayers: Array.from(
+      degradedLayers.values(),
+      name => `${name}: exported without grid layout (Figma API error)`
+    ),
     isShared: isSharedLibrary
   };
 };
