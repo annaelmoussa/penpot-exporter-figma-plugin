@@ -42,11 +42,11 @@ export const transformInstanceNode = async (
     componentFile: isRemoteComponent(mainComponent, figmaFile)
       ? externalLibraries.get(figmaFile)
       : undefined,
-    componentRoot: isComponentRoot(node),
+    ...(isComponentRoot(node) ? { componentRoot: true } : {}),
     showContent: !node.clipsContent,
     hideInViewer: !node.visible,
     isOrphan,
-    ...transformInstanceIds(node, mainComponent),
+    ...(await transformInstanceIds(node, mainComponent)),
     ...transformFills(node),
     ...transformEffects(node),
     ...transformStrokes(node),

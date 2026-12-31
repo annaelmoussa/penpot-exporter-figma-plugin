@@ -1,3 +1,5 @@
+import { getDocumentPages } from '@plugin/getDocumentPages';
+import { sendExternalLibraries } from '@plugin/getExternalLibraries';
 import { getUserData } from '@plugin/getUserData';
 import { handleExportMessage, handleRetryMessage, postPluginError } from '@plugin/handleMessage';
 import { isFigJamEditor, isSlidesEditor } from '@plugin/utils';
@@ -12,6 +14,7 @@ type ExportMessage = {
   data: {
     scope: ExportScope;
     libraries: ExternalLibrary[];
+    pageIds?: string[];
   };
 };
 
@@ -22,36 +25,18 @@ const sendEditorType = (): void => {
   });
 };
 
-const sendExternalLibraries = (): void => {
-  if (isSlidesEditor() || isFigJamEditor()) return;
-
-  figma.teamLibrary
-    .getAvailableLibraryVariableCollectionsAsync()
-    .then(collections => {
-      const libraryNames = Array.from(
-        new Set(
-          collections
-            .map(collection => collection.libraryName)
-            .filter((name): name is string => Boolean(name))
-        )
-      );
-
-      figma.ui.postMessage({
-        type: 'EXTERNAL_LIBRARIES',
-        data: libraryNames
-      });
-    })
-    .catch(error => {
-      console.warn('Could not fetch external libraries', error);
-    });
-};
-
 const onMessage: MessageEventHandler = message => {
   try {
     if (message.type === 'ready') {
       getUserData();
       sendEditorType();
       sendExternalLibraries();
+
+      // Page selection only applies to design files; slides and FigJam always
+      // export the whole document.
+      if (!isSlidesEditor() && !isFigJamEditor()) {
+        getDocumentPages();
+      }
     }
 
     if (message.type === 'retry') {
@@ -62,8 +47,9 @@ const onMessage: MessageEventHandler = message => {
       const exportMessage = message as ExportMessage;
       const scope = exportMessage.data?.scope ?? 'all';
       const libraries = exportMessage.data?.libraries ?? [];
+      const pageIds = exportMessage.data?.pageIds ?? [];
 
-      handleExportMessage(scope, libraries);
+      handleExportMessage(scope, libraries, pageIds);
     }
 
     if (message.type === 'cancel') {

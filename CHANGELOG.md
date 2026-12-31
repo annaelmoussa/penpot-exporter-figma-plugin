@@ -1,5 +1,199 @@
 # penpot-exporter
 
+## 0.26.3
+
+### Patch Changes
+
+- [#471](https://github.com/penpot/penpot-exporter-figma-plugin/pull/471)
+  [`b105af5`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/b105af5e7a44c44cba7943503e59b790d7996d5d)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fix export failing with "cannot read
+  property 'horizontal' of undefined" on component sets placed inside auto layouts
+
+- [#468](https://github.com/penpot/penpot-exporter-figma-plugin/pull/468)
+  [`03a1343`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/03a13437a91ce835fe831e524bd68b37b06cb887)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep the stacking order of auto layouts
+  set to show the first item on top, so overlapping items render as in Figma
+
+- [#470](https://github.com/penpot/penpot-exporter-figma-plugin/pull/470)
+  [`f6b3580`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/f6b3580cc030eabe84db85198e62ff6c9a7708c1)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Merge the regions of flattened vectors
+  that use the even-odd fill rule into a single path, reducing the number of layers in Penpot.
+
+## 0.26.2
+
+### Patch Changes
+
+- [#458](https://github.com/penpot/penpot-exporter-figma-plugin/pull/458)
+  [`f8cb1f4`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/f8cb1f4dc17416b9e32f536865ed827dedb21527)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fix instance sizing overrides being
+  applied to the wrong axis, which made fixed-width instances of hug components shrink in Penpot
+
+- [#460](https://github.com/penpot/penpot-exporter-figma-plugin/pull/460)
+  [`7c5da09`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/7c5da09f01af31c448e61b7c21f42a1efd3149bc)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep overridden guides, wrap gaps and
+  path shapes of component instances when importing into Penpot
+
+- [#465](https://github.com/penpot/penpot-exporter-figma-plugin/pull/465)
+  [`5db7bb5`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/5db7bb53c5c6e4c6c7a884c710a05e0e1aa3143f)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Show the content of hidden masks
+  unmasked, as Figma does, instead of hiding it
+
+- [#463](https://github.com/penpot/penpot-exporter-figma-plugin/pull/463)
+  [`c54b8b0`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/c54b8b049e4ccdcc699936e08a832711493ac431)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep the overrides of masks (name,
+  visibility, lock, size) on their mask group when importing component instances into Penpot
+
+- [#461](https://github.com/penpot/penpot-exporter-figma-plugin/pull/461)
+  [`0ac802e`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/0ac802ed5ec7ab3764485832a63b57416cf5675d)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Merge flattened vector regions drawn in
+  opposite directions into a single path, so mirrored icons are no longer exported as a group of
+  paths
+
+- [#462](https://github.com/penpot/penpot-exporter-figma-plugin/pull/462)
+  [`c34349b`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/c34349b8cd7ba880bdff200c056ee3b108a02917)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep the overrides of vectors exported as
+  a group of paths (fills, strokes, effects, opacity, size) when importing component instances into
+  Penpot
+
+## 0.26.1
+
+### Patch Changes
+
+- [#449](https://github.com/penpot/penpot-exporter-figma-plugin/pull/449)
+  [`02e2e39`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/02e2e3939dba6fa238d5dfbe832f6e0da407796a)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fix external libraries not detected when
+  they only publish components
+
+- [#453](https://github.com/penpot/penpot-exporter-figma-plugin/pull/453)
+  [`acaaddf`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/acaaddfb9d7a0c5eeab4dfd0da5c477507a4e276)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Track export steps and numeric export
+  time and file size
+
+- [#450](https://github.com/penpot/penpot-exporter-figma-plugin/pull/450)
+  [`d6cac39`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/d6cac396db42ac271d4c52452799eb8476ec0a2c)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Stop showing the error screen for
+  harmless ResizeObserver browser warnings
+
+- [#455](https://github.com/penpot/penpot-exporter-figma-plugin/pull/455)
+  [`9051282`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/90512828bf83a21a4ff7fa7fac36d84dcc7d910c)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Merge flattened vector regions that have
+  holes, such as outlined icons, into a single path
+
+- [#454](https://github.com/penpot/penpot-exporter-figma-plugin/pull/454)
+  [`d3fbd9e`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/d3fbd9ec87e653ecb0eb2e5ca18237b119ecb920)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Skip images that cannot be decoded
+  instead of aborting the export
+
+## 0.26.0
+
+### Minor Changes
+
+- [#445](https://github.com/penpot/penpot-exporter-figma-plugin/pull/445)
+  [`e398acd`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/e398acdae197a3f95f7f8d489222820da6633c67)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Export individual stroke widths per side
+
+### Patch Changes
+
+- [#438](https://github.com/penpot/penpot-exporter-figma-plugin/pull/438)
+  [`9bc583e`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/9bc583e30cd5e0cef59147b722983ab74549c004)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep the Figma boolean group's own fills
+  and strokes in Penpot instead of inheriting them from one of its children.
+
+- [#436](https://github.com/penpot/penpot-exporter-figma-plugin/pull/436)
+  [`cc44936`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/cc449360b7485a11504fd64094f76e205c18e530)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Export empty text layers with a valid
+  empty paragraph so Penpot no longer relies on an import migration to repair them.
+
+- [#443](https://github.com/penpot/penpot-exporter-figma-plugin/pull/443)
+  [`bb7ab9d`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/bb7ab9df66e1ed41ea2954f53c32be27ecf25b86)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fix font weight lost on styles like
+  Display Bold or Condensed Light
+
+- [#432](https://github.com/penpot/penpot-exporter-figma-plugin/pull/432)
+  [`b8ec579`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/b8ec579924b7601ad9f4553d1f5bf86130ae086d)
+  Thanks [@breken-ai](https://github.com/breken-ai)! - Fix multiple masks in the same group
+
+- [#444](https://github.com/penpot/penpot-exporter-figma-plugin/pull/444)
+  [`ee61341`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/ee613413a18d4bfdb489e35bbfaf790d2dd44075)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Export flattened vectors as a single path
+  instead of a group of paths
+
+- [#437](https://github.com/penpot/penpot-exporter-figma-plugin/pull/437)
+  [`1bd9a3d`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/1bd9a3d058719a5d210f54143f413e9945b32a6a)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Omit `componentRoot` on nested component
+  copies instead of exporting `false`, matching what Penpot expects.
+
+- [#441](https://github.com/penpot/penpot-exporter-figma-plugin/pull/441)
+  [`c0584d3`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/c0584d3cf2dacbbe5bd2d191f29782d43b0c50e7)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Keep Figma instance swaps (including
+  variant changes) on nested instances when the main component is updated in Penpot.
+
+- [#442](https://github.com/penpot/penpot-exporter-figma-plugin/pull/442)
+  [`197a5f4`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/197a5f426737f0f60d3491db71327e03ad8b602c)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Update internal dependencies
+
+- [#439](https://github.com/penpot/penpot-exporter-figma-plugin/pull/439)
+  [`4466303`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/4466303ac8a5fbd0f3959663d61aef94d277ff47)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Update Penpot SDK to 1.2.0
+
+## 0.25.0
+
+### Minor Changes
+
+- [#403](https://github.com/penpot/penpot-exporter-figma-plugin/pull/403)
+  [`aaec21e`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/aaec21e8962ce213f9e29a37590543c1284b21a5)
+  Thanks [@girafic](https://github.com/girafic)! - Add a "Choose pages" export scope so a specific
+  set of pages can be selected for export, alongside the existing "All pages" and "Current page"
+  options. The export progress now also shows the name of the page currently being scanned.
+
+### Patch Changes
+
+- [#422](https://github.com/penpot/penpot-exporter-figma-plugin/pull/422)
+  [`08c05db`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/08c05db0c8193282686a7b656d527821d4b8a1c2)
+  Thanks [@aerrasti](https://github.com/aerrasti)! - Allow self-hosted Penpot instance URLs in the
+  External Libraries field instead of rejecting any domain without "penpot" in it.
+
+## 0.24.3
+
+### Patch Changes
+
+- [#420](https://github.com/penpot/penpot-exporter-figma-plugin/pull/420)
+  [`38a46ad`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/38a46ad872c3b74b67fb6a1ca78a6e8b467f3ab1)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Recognize Figma's grid-corruption
+  validation errors generically and detect corrupted grid track data so affected grid layers degrade
+  gracefully instead of aborting the export.
+
+- [#424](https://github.com/penpot/penpot-exporter-figma-plugin/pull/424)
+  [`9e886b9`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/9e886b98863f9d35537476d21655ad0578dbce15)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fall back to a default font family for
+  text styles with no resolvable font name instead of exporting typographies Penpot rejects with a
+  missing `font-family`.
+
+## 0.24.2
+
+### Patch Changes
+
+- [#417](https://github.com/penpot/penpot-exporter-figma-plugin/pull/417)
+  [`b13cda9`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/b13cda9c4a02b92813ed8cfc2f442fba15a22720)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Clamp gradient stop offsets to the [0, 1]
+  range to match Figma UI behavior
+
+- [#413](https://github.com/penpot/penpot-exporter-figma-plugin/pull/413)
+  [`e944b59`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/e944b59a5fd76a2eab9b9b3ad67137fc99bb58f9)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Restore the internal nesting-depth
+  counter with try/finally so an export aborted by an error no longer leaks state into the next
+  export.
+
+- [#408](https://github.com/penpot/penpot-exporter-figma-plugin/pull/408)
+  [`70f0a42`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/70f0a42e52eaad687a427b5ca17aa8f6adb32e72)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Fix a Figma Grid auto-layout API failure
+  aborting the whole export; affected frames are exported with default track sizing instead.
+
+- [#414](https://github.com/penpot/penpot-exporter-figma-plugin/pull/414)
+  [`5e3e6a9`](https://github.com/penpot/penpot-exporter-figma-plugin/commit/5e3e6a9798b1a834acf5c969ca362fb8dd10dc03)
+  Thanks [@SpykeRel04D](https://github.com/SpykeRel04D)! - Skip color library entries with no
+  resolvable color, gradient or image instead of aborting the export with "expected valid color".
+
 ## 0.24.1
 
 ### Patch Changes
